@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Install your Nova | Leafi</title>
+<meta name="description" content="Step-by-step guide to installing your Leafi Nova on your blinds. Easy installation, no tools required.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- Start fetching the intro video and poster straight away so the video plays as soon as the page opens. -->
+<link rel="preload" href="media/intro-poster.webp" as="image">
+<link rel="preload" href="fonts/Figtree-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/Figtree-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+  /* Figtree, the app's only font. */
+  @font-face { font-family: Figtree; font-weight: 400; font-display: swap; src: url(fonts/Figtree-Regular.ttf) format("truetype"); }
+  @font-face { font-family: Figtree; font-weight: 500; font-display: swap; src: url(fonts/Figtree-Medium.ttf) format("truetype"); }
+  @font-face { font-family: Figtree; font-weight: 600; font-display: swap; src: url(fonts/Figtree-SemiBold.ttf) format("truetype"); }
+
+  /* Colours from the app's light theme tokens (src/presentation/theme/tokens.light.ts). */
+  :root {
+    --background-0: #ffffff;
+    --background-50: #fafafa;
+    --background-100: #f2f1f1;
+    --outline-200: #dddcdb;
+    --primary-500: #47b76b;
+    --primary-600: #41a761;
+    --secondary-500: #d9d9db;
+    --typography-600: #737373;
+    --typography-800: #404040;
+    --typography-900: #262627;
+    --shadow-down: 0 3px 10px 0 rgba(38, 38, 38, 0.2);
+    --shadow-up: 0 -3px 10px 0 rgba(38, 38, 38, 0.2);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--typography-900);
+    background: var(--background-100);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* One phone-sized column; centred on wider screens. */
+  .app {
+    position: relative;
+    max-width: 480px;
+    height: 100vh;
+    height: 100dvh;
+    margin: 0 auto;
+    background: var(--background-0);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* Header: back arrow + centred title, like leafi_header (standard). */
+  .header {
+    flex: none;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    padding: env(safe-area-inset-top) 23px 0;
+    background: var(--background-0);
+    border-bottom: 1px solid var(--outline-200);
+    box-shadow: var(--shadow-down);
+  }
+  .header h1 { font-size: 18px; font-weight: 500; line-height: 28px; color: var(--typography-900); }
+  .back {
+    position: absolute;
+    left: 15px;
+    bottom: 4px;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    background: none;
+    color: var(--typography-900);
+    cursor: pointer;
+    border-radius: 24px;
+  }
+  .back:active { background: var(--background-100); }
+
+  /* Scrolling content between header and footer. */
+  .content {
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 24px 24px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .title { font-size: 24px; font-weight: 600; line-height: 32px; color: var(--typography-900); }
+  .text { font-size: 16px; line-height: 24px; color: var(--typography-600); white-space: pre-line; }
+  .text .step { display: block; margin-bottom: 24px; }
+
+  /* Note: Alert (filled, muted) with an info icon. */
+  .note {
+    display: flex;
+    gap: 8px;
+    padding: 16px;
+    border-radius: 8px;
+    background: var(--background-50);
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--typography-800);
+  }
+  .note svg { flex: none; margin-top: 2px; }
+
+  .media { display: block; width: 100%; height: auto; border-radius: 8px; background: var(--background-50); }
+  .media.product { width: auto; max-width: 100%; margin: 0 auto; background: none; }
+
+  /* Footer buttons, like leafi_footer_buttons (Shadow=Yes). */
+  .footer {
+    flex: none;
+    z-index: 2;
+    padding: 8px 70px calc(8px + max(env(safe-area-inset-bottom), 14px));
+    background: var(--background-0);
+    border-top: 1px solid var(--outline-200);
+    box-shadow: var(--shadow-up);
+    display: flex;
+    flex-direction: column;
+  }
+  .btn {
+    display: block;
+    width: 100%;
+    height: 48px;
+    margin: 8px 0;
+    border-radius: 12px;
+    font: inherit;
+    font-size: 17px;
+    line-height: 24px;
+    cursor: pointer;
+    border: 1px solid transparent;
+  }
+  .btn.primary { background: var(--primary-500); color: #fff; }
+  .btn.primary:active { background: var(--primary-600); }
+  .btn.secondary { background: var(--background-0); border-color: var(--secondary-500); color: var(--typography-600); }
+  .btn.secondary:active { background: var(--background-100); }
+  .closing { text-align: center; font-size: 14px; line-height: 20px; color: var(--typography-600); }
+
+  /* Intro screen: logo and title on top, the video fills the rest. */
+  .intro .header { display: none; }
+  .intro .content { padding: 0; gap: 0; overflow: hidden; }
+  .hero { flex: none; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: calc(40px + env(safe-area-inset-top)) 24px 24px; text-align: center; }
+  .hero .logo { color: var(--primary-500); width: 134px; height: auto; }
+  .hero .title { margin-top: 4px; }
+  .video { flex: 1; min-height: 0; width: 100%; object-fit: cover; background: #111 url(media/intro-poster.webp) center / cover no-repeat; }
+
+  :focus-visible { outline: 2px solid var(--primary-500); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .video { animation: none; } }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="header">
+    <button class="back" id="back" type="button" aria-label="Back">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+    </button>
+    <h1>Installation guide</h1>
+  </header>
+  <main class="content" id="content">
+    <!-- Intro is in the HTML itself so the video starts loading before any script runs. -->
+    <section class="hero" id="hero">
+      <svg class="logo" viewBox="0 0 252 78" role="img" aria-label="Leafi"><use href="#leafi-logo"/></svg>
+      <h2 class="title">Install your Nova</h2>
+      <p class="text">Easy installation, no tools required.</p>
+    </section>
+    <video class="video" id="video" src="media/intro.mp4" poster="media/intro-poster.webp" autoplay muted loop playsinline preload="auto" aria-label="Installing a Nova on window blinds"></video>
+  </main>
+  <footer class="footer" id="footer">
+    <button class="btn primary" type="button" data-next="box">Get started</button>
+  </footer>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="leafi-logo" viewBox="0 0 252 78"><path d="M14.6213 77.4157C8.86927 75.9269 4.36846 72.2648 2.08114 67.2123C0.165389 62.9807 -0.111701 57.7696 0.0324352 28.6834L0.166074 1.71567L7.51829 1.57622L14.8705 1.43677V30.172C14.8705 55.4386 14.9676 59.1526 15.6749 60.9402C17.5229 65.6109 23.111 66.6547 27.6564 63.1781L29.2271 61.9768L29.9588 63.1061C30.3613 63.7273 31.5307 65.9226 32.5576 67.9846L34.4246 71.7337L32.9967 72.9373C32.2113 73.5993 29.9616 74.9303 27.9973 75.8951C23.8478 77.9333 18.8264 78.5041 14.6213 77.4157ZM64.7538 77.3138C54.1826 75.3789 45.7457 67.288 42.953 56.4072C41.8136 51.9679 41.8357 43.5491 42.9973 39.5209C45.5598 30.634 52.5169 23.3332 61.5656 20.035C65.6439 18.5485 75.2001 18.1658 79.686 19.3094C89.7094 21.8645 97.1745 29.1305 99.0524 38.1595C100.24 43.8711 102.082 42.5449 80.3579 51.6205C69.7705 56.0436 60.9934 59.9643 60.8534 60.3332C60.4627 61.363 63.052 63.7707 65.8678 64.9956C68.0194 65.9317 69.0726 66.0641 72.9122 65.8813C78.3213 65.6238 82.0224 64.0755 85.8236 60.4799L88.2453 58.1892L92.182 62.3227C94.3472 64.5961 96.1187 66.6642 96.1187 66.9184C96.1187 67.8714 89.7425 72.6556 85.9004 74.5853C79.2442 77.9284 72.7146 78.7709 64.7538 77.3138ZM70.4483 44.4873C77.0279 41.8037 82.706 39.3785 83.0663 39.0978C83.8695 38.4722 83.4679 36.5869 82.1254 34.6802C79.4304 30.8529 71.3677 29.848 65.5279 32.6116C60.0107 35.2224 56.9671 39.3698 56.3854 45.0694C56.062 48.2376 56.3755 49.3471 57.5974 49.3584C58.0858 49.3627 63.8687 47.1709 70.4483 44.4873ZM131.64 77.3517C122.159 75.1688 113.87 66.7304 111.332 56.6793C110.335 52.7299 110.334 43.4565 111.33 39.5008C113.05 32.6719 117.103 26.965 123.08 22.9558C127.576 19.9401 130.576 18.9944 136.493 18.7275C142.687 18.4481 146.091 19.2514 150.006 21.9155C153.491 24.2872 154.34 24.2094 154.534 21.5004L154.687 19.3581H161.915H169.142L169.271 48.2161L169.4 77.074H161.919H154.438V75.1117C154.438 72.5282 153.567 72.2618 150.84 74.0107C145.455 77.4647 137.866 78.7852 131.64 77.3517ZM145.715 64.4694C151.912 61.7024 155.519 53.7359 154.372 45.3505C153.511 39.0576 150.407 34.259 145.685 31.9229C143.376 30.7803 142.491 30.6147 139.613 30.7861C133.863 31.1286 129.583 34.1263 127.044 39.589C120.273 54.1541 132.457 70.3893 145.715 64.4694ZM188.443 45.6844L188.572 16.5766C188.579 15.0747 188.924 13.5936 189.581 12.2432L190.223 10.9248C193.801 3.57753 201.691 -0.446373 211.568 0.0394382C214.978 0.207172 216.655 0.56277 218.856 1.58533C222.298 3.18407 225.219 5.35628 225.219 6.31692C225.219 7.28568 220.741 15.5776 220.218 15.5776C219.985 15.5776 219.641 15.3271 219.454 15.021C218.729 13.8351 214.946 12.5751 212.077 12.5642C208.522 12.5514 205.738 13.9544 204.142 16.5647C203.258 18.0122 203.019 19.299 202.867 23.425C202.615 30.312 202.479 30.1956 210.815 30.1956H217.276L217.135 35.8664L216.994 41.5371L210.285 41.6786C205.684 41.7755 203.454 42.0132 203.189 42.4347C202.977 42.7728 202.8 50.705 202.796 60.0617L202.788 77.0741H195.546H188.304L188.443 45.6844ZM232.816 48.2161L232.945 19.3581H240.172H247.4L247.529 48.2161L247.657 77.074H240.172H232.687L232.816 48.2161ZM239.175 12.4732C235.58 11.4357 233.123 7.58402 234.209 4.68669C235.635 0.880116 238.435 -0.322715 243.235 0.808112C246.202 1.50691 249.286 1.45322 251.311 0.667507C252.063 0.375634 252.136 0.531622 251.833 1.77787C249.984 9.36681 244.492 14.0075 239.175 12.4732Z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<script>
+/*
+ * The guide, screen by screen. Copy and flow come from the Figma page
+ * "Guide v2 (N20-457)". `w` and `h` are each image's display size in CSS pixels
+ * (the files are about 3x that, for sharp phone screens).
+ */
+var SCREENS = {
+  intro:  { intro: true, next: 'box' },
+  box:    { title: 'What’s in your box', img: '01-whats-in-your-box', w: 210, h: 440, product: true, next: 'unit' },
+  unit:   { title: 'Your unit', img: '02-your-unit', w: 275, h: 440, product: true, next: 'blinds' },
+  blinds: { title: 'Your blinds', img: '03-your-blinds', w: 239, h: 440, product: true, next: 's01' },
+  s01: { step: 'Step 1', title: 'Open flat', body: 'Make sure your blinds are open flat.', img: 's01-open-flat', w: 345, h: 237, next: 's02' },
+  s02: { step: 'Step 2', title: 'Remove valance', body: 'If your blinds have a valance, remove it as described in the manufacturer’s manual.', img: 's02-remove-valance', w: 345, h: 237, next: 's03' },
+  s03: { step: 'Step 3', title: 'Remove wand', body: 'Unhook the tilt wand from the tilt mechanism.', img: 's03-remove-wand', w: 345, h: 237, next: 's04' },
+  s04: { step: 'Step 4', title: 'Match adapter', body: 'Pick the tilt adapter that matches the end of your tilt wand: hook or closed loop.', note: 'Keep the unused adapter and wand in case you move your Nova to another window.', img: 's04-match-adapter', w: 345, h: 233, next: 's05' },
+  s05: { step: 'Step 5', title: 'Attach adapter', body: 'Attach the tilt adapter to the tilt mechanism.', img: 's05-attach-adapter', w: 345, h: 237, next: 's06' },
+  s06: { step: 'Step 6', title: 'Place bracket', body: 'Place the bracket flat against the headrail. Make sure the tilt mechanism is centered between the bracket arms.', img: 's06-place-bracket', w: 345, h: 237, next: 's07' },
+  s07: { step: 'Step 7', title: 'Slide clamps up', body: 'One side at a time, hold the bracket arm and slide the locking clamp up to the headrail.', note: 'The bracket must sit flush against the headrail, with both locking clamps raised as far as they go.', img: 's07-slide-clamps-up', w: 345, h: 237, next: 's08' },
+  s08: { step: 'Step 8', title: 'Check it’s secure', body: 'Hold the top of the bracket and gently wiggle it side to side. It should feel snug and secure.', note: 'Don’t pull the bracket forward.', img: 's08-check-secure', w: 345, h: 234, next: 's09' },
+  s09: { step: 'Step 9', title: 'Return valance', body: 'If you removed a valance, put it back as described in the manufacturer’s manual.', img: 's09-return-valance', w: 345, h: 234, next: 's10' },
+  s10: { step: 'Step 10', title: 'Attach unit', body: 'Press and hold the top push tabs and slide the unit onto the bracket arms. Push it as far as it goes, up to the headrail or valance.', note: 'Make sure the spinner connects to the tilt adapter.', img: 's10-attach-unit', w: 345, h: 234, next: 's10b' },
+  s10b: { title: 'Your unit', img: 's10b-spinner', w: 345, h: 252, next: 's11' },
+  s11: { step: 'Step 11', title: 'Check mark line', body: 'Look at the mark line on the spinner. Is it covered or visible?', img: 's11-check-mark-line', w: 345, h: 241, next: 's12', primary: 'Covered', secondary: 'Visible', secondaryNext: 's12a' },
+  s12: { step: 'Step 12', title: 'Return cover', body: 'Put the cover back on your Nova.\n\nYou’re ready to calibrate your blinds. Close this page and go back to the Leafi app.', img: 's12-return-cover', w: 345, h: 241, done: true },
+  s12a: { step: 'Step 12a', title: 'Remove unit', body: 'Press and hold the top push tabs and slowly slide the unit off the bracket arms.', img: 's12a-remove-unit', w: 345, h: 241, next: 's12b' },
+  s12b: { step: 'Step 12b', title: 'Attach extender', body: 'Push the extender all the way into the spinner.', img: 's12b-attach-extender', w: 345, h: 241, next: 's12c' },
+  s12c: { step: 'Step 12c', title: 'Check mark line', body: 'Make sure the mark line on the extender is covered.', note: 'The mark line on the spinner stays visible when you use the extender.', img: 's12c-check-extender-mark-line', w: 345, h: 241, next: 's13' },
+  s13: { step: 'Step 13', title: 'Return cover', body: 'Put the cover back on your Nova.\n\nYou’re ready to calibrate your blinds. Close this page and go back to the Leafi app.', img: 's13-return-cover', w: 345, h: 241, done: true }
+};
+
+var app = document.getElementById('app');
+var content = document.getElementById('content');
+var footer = document.getElementById('footer');
+var introNodes = Array.prototype.slice.call(content.children);
+var video = document.getElementById('video');
+var current = 'intro';
+var depth = 0; // how many screens deep we are in this visit, so Back never leaves the page
+
+var INFO_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>';
+
+function el(tag, cls, text) {
+  var n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+}
+
+function imgSrc(name) { return 'media/' + name + '.webp'; }
+
+// Fetch the next screens' pictures in the background so tapping Next feels instant.
+var preloaded = {};
+function preload(id) {
+  var s = SCREENS[id];
+  if (!s || !s.img || preloaded[id]) return;
+  preloaded[id] = true;
+  new Image().src = imgSrc(s.img);
+}
+function preloadAhead(id) {
+  var s = SCREENS[id];
+  var ahead = [s.next, s.secondaryNext];
+  ahead.forEach(function (n) {
+    preload(n);
+    if (n && SCREENS[n]) preload(SCREENS[n].next);
+  });
+}
+
+function button(label, kind, next) {
+  var b = el('button', 'btn ' + kind, label);
+  b.type = 'button';
+  b.dataset.next = next;
+  return b;
+}
+
+function render(id) {
+  var s = SCREENS[id] || SCREENS.intro;
+  if (!SCREENS[id]) id = 'intro';
+  current = id;
+  app.classList.toggle('intro', !!s.intro);
+  content.textContent = '';
+  footer.textContent = '';
+
+  if (s.intro) {
+    introNodes.forEach(function (n) { content.appendChild(n); });
+    footer.appendChild(button('Get started', 'primary', s.next));
+    var p = video.play();
+    if (p && p.catch) p.catch(function () {}); // the poster stays if the browser blocks autoplay
+  } else {
+    video.pause();
+    content.appendChild(el('h2', 'title', s.title));
+    if (s.body) {
+      var t = el('p', 'text');
+      if (s.step) t.appendChild(el('span', 'step', s.step));
+      t.appendChild(document.createTextNode(s.body));
+      content.appendChild(t);
+    }
+    if (s.note) {
+      var note = el('div', 'note');
+      note.setAttribute('role', 'note');
+      note.innerHTML = INFO_ICON;
+      note.appendChild(el('span', null, s.note));
+      content.appendChild(note);
+    }
+    var img = el('img', 'media' + (s.product ? ' product' : ''));
+    img.src = imgSrc(s.img);
+    img.alt = s.title;
+    img.width = s.w;
+    img.height = s.h;
+    img.decoding = 'async';
+    if (s.product) img.style.width = s.w + 'px';
+    content.appendChild(img);
+
+    if (s.secondary) footer.appendChild(button(s.secondary, 'secondary', s.secondaryNext));
+    if (s.done) footer.appendChild(button('Done', 'primary', 'done'));
+    else footer.appendChild(button(s.primary || 'Next', 'primary', s.next));
+  }
+
+  content.scrollTop = 0;
+  document.title = (s.intro ? 'Install your Nova' : s.title) + ' | Leafi';
+  preloadAhead(id);
+}
+
+function go(id) {
+  if (!SCREENS[id]) return;
+  depth++;
+  history.pushState({ id: id, depth: depth }, '', '#' + id);
+  render(id);
+}
+
+// "Done": the page was opened by the Leafi app, so try to close it. Most in-app
+// browsers don't let a page close itself, so fall back to a short instruction.
+function done() {
+  window.close();
+  setTimeout(function () {
+    if (footer.querySelector('.closing')) return;
+    footer.insertBefore(el('p', 'closing', 'You can close this page now.'), footer.firstChild);
+  }, 300);
+}
+
+footer.addEventListener('click', function (e) {
+  var b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.next === 'done') done();
+  else go(b.dataset.next);
+});
+
+document.getElementById('back').addEventListener('click', function () {
+  if (depth > 0) history.back();
+  else { history.replaceState({ id: 'intro', depth: 0 }, '', location.pathname + location.search); render('intro'); }
+});
+
+window.addEventListener('popstate', function (e) {
+  if (!e.state) { // someone typed or followed a #screen link on this page
+    var id = location.hash.slice(1) || 'intro';
+    depth++;
+    history.replaceState({ id: id, depth: depth }, '', location.hash || location.pathname);
+    render(id);
+    return;
+  }
+  depth = e.state.depth || 0;
+  render(e.state.id);
+});
+
+// Open at the screen in the address (e.g. #s05), otherwise at the intro.
+(function start() {
+  var id = location.hash.slice(1);
+  if (SCREENS[id] && id !== 'intro') {
+    history.replaceState({ id: id, depth: 0 }, '', '#' + id);
+    render(id);
+  } else {
+    history.replaceState({ id: 'intro', depth: 0 }, '', location.pathname + location.search);
+    render('intro');
+  }
+})();
+</script>
+</body>
+</html>
