@@ -98,9 +98,9 @@
     flex-direction: column;
     gap: 24px;
   }
-  .title { font-size: 24px; font-weight: 600; line-height: 32px; color: var(--typography-900); }
-  .text { font-size: 16px; line-height: 24px; color: var(--typography-600); white-space: pre-line; }
-  .text .step { display: block; margin-bottom: 24px; }
+  .title { font-size: 26px; font-weight: 600; line-height: 34px; color: var(--typography-900); }
+  .text { font-size: 18px; line-height: 28px; color: var(--typography-900); white-space: pre-line; }
+  .text .step { display: block; margin-bottom: 20px; font-weight: 500; }
 
   /* Note: Alert (filled, muted) with an info icon. */
   .note {
@@ -109,11 +109,11 @@
     padding: 16px;
     border-radius: 8px;
     background: var(--background-50);
-    font-size: 16px;
-    line-height: 24px;
-    color: var(--typography-800);
+    font-size: 18px;
+    line-height: 28px;
+    color: var(--typography-900);
   }
-  .note svg { flex: none; margin-top: 2px; }
+  .note svg { flex: none; margin-top: 4px; }
 
   .media { display: block; width: 100%; height: auto; border-radius: 8px; background: var(--background-50); }
   .media.product { width: auto; max-width: 100%; margin: 0 auto; background: none; }
@@ -136,16 +136,16 @@
     margin: 8px 0;
     border-radius: 12px;
     font: inherit;
-    font-size: 17px;
+    font-size: 18px;
     line-height: 24px;
     cursor: pointer;
     border: 1px solid transparent;
   }
   .btn.primary { background: var(--primary-500); color: #fff; }
   .btn.primary:active { background: var(--primary-600); }
-  .btn.secondary { background: var(--background-0); border-color: var(--secondary-500); color: var(--typography-600); }
+  .btn.secondary { background: var(--background-0); border-color: var(--typography-600); color: var(--typography-900); }
   .btn.secondary:active { background: var(--background-100); }
-  .closing { text-align: center; font-size: 14px; line-height: 20px; color: var(--typography-600); }
+  .closing { text-align: center; font-size: 16px; line-height: 24px; color: var(--typography-900); }
 
   /* Intro screen: logo and title on top, the video fills the rest. */
   .intro .header { display: none; }
@@ -225,7 +225,7 @@ var video = document.getElementById('video');
 var current = 'intro';
 var depth = 0; // how many screens deep we are in this visit, so Back never leaves the page
 
-var INFO_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>';
+var INFO_ICON = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>';
 
 function el(tag, cls, text) {
   var n = document.createElement(tag);
