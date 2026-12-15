@@ -145,7 +145,7 @@
   .btn.primary:active { background: var(--primary-600); }
   .btn.secondary { background: var(--background-0); border-color: var(--typography-600); color: var(--typography-900); }
   .btn.secondary:active { background: var(--background-100); }
-  .closing { text-align: center; font-size: 16px; line-height: 24px; color: var(--typography-900); }
+  .note.closing { margin: 8px -46px 0; } /* same alert as the step notes, widened to the content margins */
 
   /* Intro screen: logo and title on top, the video fills the rest. */
   .intro .header { display: none; }
@@ -321,7 +321,11 @@ function done() {
   window.close();
   setTimeout(function () {
     if (footer.querySelector('.closing')) return;
-    footer.insertBefore(el('p', 'closing', 'You can close this page now.'), footer.firstChild);
+    var msg = el('div', 'note closing');
+    msg.setAttribute('role', 'status');
+    msg.innerHTML = INFO_ICON;
+    msg.appendChild(el('span', null, 'You can close this page now.'));
+    footer.insertBefore(msg, footer.firstChild);
   }, 300);
 }
 
