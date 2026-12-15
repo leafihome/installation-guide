@@ -27,6 +27,8 @@
     --primary-500: #47b76b;
     --primary-600: #41a761;
     --secondary-500: #d9d9db;
+    --info-0: #ecf8fe;
+    --info-800: #075a83;
     --typography-600: #737373;
     --typography-800: #404040;
     --typography-900: #262627;
@@ -145,7 +147,8 @@
   .btn.primary:active { background: var(--primary-600); }
   .btn.secondary { background: var(--background-0); border-color: var(--typography-600); color: var(--typography-900); }
   .btn.secondary:active { background: var(--background-100); }
-  .note.closing { margin: 8px -46px 0; } /* same alert as the step notes, widened to the content margins */
+  /* Blue info alert (Alert action=info: info-0 background, info-800 text), widened to the content margins. */
+  .note.closing { margin: 8px -46px 0; background: var(--info-0); color: var(--info-800); }
 
   /* Intro screen: logo and title on top, the video fills the rest. */
   .intro .header { display: none; }
