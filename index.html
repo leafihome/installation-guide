@@ -156,7 +156,27 @@
   .hero { flex: none; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: calc(40px + env(safe-area-inset-top)) 24px 24px; text-align: center; }
   .hero .logo { color: var(--primary-500); width: 134px; height: auto; }
   .hero .title { margin-top: 4px; }
-  .video { flex: 1; min-height: 0; width: 100%; object-fit: cover; background: #111 url(media/intro-poster.webp) center / cover no-repeat; }
+  .video-wrap { position: relative; flex: 1; min-height: 0; }
+  .video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #111 url(media/intro-poster.webp) center / cover no-repeat; }
+  /* Play button over the video, so it doesn't read as a still picture while it loads. Hidden once it plays. */
+  .play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 72px;
+    height: 72px;
+    margin: -36px 0 0 -36px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(38, 38, 39, 0.6);
+    color: #fff;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .play svg { margin-left: 4px; } /* optical centring of the triangle */
+  .playing .play { opacity: 0; pointer-events: none; }
 
   :focus-visible { outline: 2px solid var(--primary-500); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { .video { animation: none; } }
@@ -177,7 +197,12 @@
       <h2 class="title">Install your Nova</h2>
       <p class="text">Easy installation, no tools required.</p>
     </section>
-    <video class="video" id="video" src="media/intro.mp4" poster="media/intro-poster.webp" autoplay muted loop playsinline preload="auto" aria-label="Installing a Nova on window blinds"></video>
+    <div class="video-wrap" id="video-wrap">
+      <video class="video" id="video" src="media/intro.mp4" poster="media/intro-poster.webp" autoplay muted loop playsinline preload="auto" aria-label="Installing a Nova on window blinds"></video>
+      <button class="play" id="play" type="button" aria-label="Play video">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>
+      </button>
+    </div>
   </main>
   <footer class="footer" id="footer">
     <button class="btn primary" type="button" data-next="box">Get started</button>
@@ -225,6 +250,16 @@ var content = document.getElementById('content');
 var footer = document.getElementById('footer');
 var introNodes = Array.prototype.slice.call(content.children);
 var video = document.getElementById('video');
+var videoWrap = document.getElementById('video-wrap');
+
+// The play button shows until the video is actually playing, and again if it's paused.
+video.addEventListener('playing', function () { videoWrap.classList.add('playing'); });
+video.addEventListener('pause', function () { videoWrap.classList.remove('playing'); });
+document.getElementById('play').addEventListener('click', function () {
+  var p = video.play();
+  if (p && p.catch) p.catch(function () {});
+});
+video.addEventListener('click', function () { if (!video.paused) video.pause(); });
 var current = 'intro';
 var depth = 0; // how many screens deep we are in this visit, so Back never leaves the page
 
