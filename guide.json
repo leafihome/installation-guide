@@ -1,0 +1,42 @@
+{
+  "_about": "N20-457 installation guide v2. Copy and flow from the Figma page 'Guide v2 (N20-457)' in file OheNVtphZ7slO80Onfjdvu, exported 2026-12-14. Images in media/ are the Figma crops (with arrow callouts) at 3x of the on-screen size. Screens in screens/ are 2x mockups for visual reference only.",
+  "layout": {
+    "frame": "393x852 (iPhone 15/16)",
+    "header": "leafi_header kind=standard, title 'Installation guide', back arrow on the left",
+    "content": "padding 0 24, starts at y=134, gap 24; title Text-semibold/2xl 24px typography900; body Text-normal/md 16px typography600 (step label, blank line, body)",
+    "note": "Alert Filled/Muted, InfoIcon, Text 16px",
+    "media": "345 wide, radius 8",
+    "footer": "leafi_footer_buttons Shadow=Yes; primary button (Next) only, or secondary + primary where 'secondary' is set"
+  },
+  "start": "intro",
+  "screens": [
+    { "id": "intro", "kind": "intro", "title": "Install your Nova", "body": "Easy installation, no tools required.", "media": "media/00-intro-video-poster.png", "video": "intro.mp4 (from SharePoint MOV, cropped to match the poster)", "primary": { "label": "Get started", "next": "box" } },
+    { "id": "box", "kind": "card", "title": "What’s in your box", "media": "media/01-whats-in-your-box.png", "primary": { "label": "Next", "next": "unit" } },
+    { "id": "unit", "kind": "card", "title": "Your unit", "media": "media/02-your-unit.png", "primary": { "label": "Next", "next": "blinds" } },
+    { "id": "blinds", "kind": "card", "title": "Your blinds", "media": "media/03-your-blinds.png", "primary": { "label": "Next", "next": "s01" } },
+    { "id": "s01", "step": "Step 1", "title": "Open flat", "body": "Make sure your blinds are open flat.", "media": "media/s01-open-flat.png", "primary": { "label": "Next", "next": "s02" } },
+    { "id": "s02", "step": "Step 2", "title": "Remove valance", "body": "If your blinds have a valance, remove it as described in the manufacturer’s manual.", "media": "media/s02-remove-valance.png", "primary": { "label": "Next", "next": "s03" } },
+    { "id": "s03", "step": "Step 3", "title": "Remove wand", "body": "Unhook the tilt wand from the tilt mechanism.", "media": "media/s03-remove-wand.png", "primary": { "label": "Next", "next": "s04" } },
+    { "id": "s04", "step": "Step 4", "title": "Match adapter", "body": "Pick the tilt adapter that matches the end of your tilt wand: hook or closed loop.", "note": "Keep the unused adapter and wand in case you move your Nova to another window.", "media": "media/s04-match-adapter.png", "primary": { "label": "Next", "next": "s05" } },
+    { "id": "s05", "step": "Step 5", "title": "Attach adapter", "body": "Attach the tilt adapter to the tilt mechanism.", "media": "media/s05-attach-adapter.png", "primary": { "label": "Next", "next": "s06" } },
+    { "id": "s06", "step": "Step 6", "title": "Place bracket", "body": "Place the bracket flat against the headrail. Make sure the tilt mechanism is centered between the bracket arms.", "media": "media/s06-place-bracket.png", "primary": { "label": "Next", "next": "s07" } },
+    { "id": "s07", "step": "Step 7", "title": "Slide clamps up", "body": "One side at a time, hold the bracket arm and slide the locking clamp up to the headrail.", "note": "The bracket must sit flush against the headrail, with both locking clamps raised as far as they go.", "media": "media/s07-slide-clamps-up.png", "primary": { "label": "Next", "next": "s08" } },
+    { "id": "s08", "step": "Step 8", "title": "Check it’s secure", "body": "Hold the top of the bracket and gently wiggle it side to side. It should feel snug and secure.", "note": "Don’t pull the bracket forward.", "media": "media/s08-check-secure.png", "primary": { "label": "Next", "next": "s09" } },
+    { "id": "s09", "step": "Step 9", "title": "Return valance", "body": "If you removed a valance, put it back as described in the manufacturer’s manual.", "media": "media/s09-return-valance.png", "primary": { "label": "Next", "next": "s10" } },
+    { "id": "s10", "step": "Step 10", "title": "Attach unit", "body": "Press and hold the top push tabs and slide the unit onto the bracket arms. Push it as far as it goes, up to the headrail or valance.", "note": "Make sure the spinner connects to the tilt adapter.", "media": "media/s10-attach-unit.png", "primary": { "label": "Next", "next": "s10b" } },
+    { "id": "s10b", "kind": "card", "title": "Your unit", "media": "media/s10b-spinner.png", "primary": { "label": "Next", "next": "s11" } },
+    { "id": "s11", "step": "Step 11", "title": "Check mark line", "body": "Look at the mark line on the spinner. Is it covered or visible?", "media": "media/s11-check-mark-line.png", "primary": { "label": "Covered", "next": "s12" }, "secondary": { "label": "Visible", "next": "s12a" } },
+    { "id": "s12", "step": "Step 12", "title": "Return cover", "body": "Put the cover back on your Nova.\n\nYou’re ready to calibrate your blinds. Close this page and go back to the Leafi app.", "media": "media/s12-return-cover.png", "primary": { "label": "Done", "next": null } },
+    { "id": "s12a", "step": "Step 12a", "title": "Remove unit", "body": "Press and hold the top push tabs and slowly slide the unit off the bracket arms.", "media": "media/s12a-remove-unit.png", "primary": { "label": "Next", "next": "s12b" } },
+    { "id": "s12b", "step": "Step 12b", "title": "Attach extender", "body": "Push the extender all the way into the spinner.", "media": "media/s12b-attach-extender.png", "primary": { "label": "Next", "next": "s12c" } },
+    { "id": "s12c", "step": "Step 12c", "title": "Check mark line", "body": "Make sure the mark line on the extender is covered.", "note": "The mark line on the spinner stays visible when you use the extender.", "media": "media/s12c-check-extender-mark-line.png", "primary": { "label": "Next", "next": "s13" } },
+    { "id": "s13", "step": "Step 13", "title": "Return cover", "body": "Put the cover back on your Nova.\n\nYou’re ready to calibrate your blinds. Close this page and go back to the Leafi app.", "media": "media/s13-return-cover.png", "primary": { "label": "Done", "next": null } }
+  ],
+  "video_crop": {
+    "_about": "How Figma framed the intro video, to reproduce from the SharePoint MOV with ffmpeg.",
+    "original_frame": "242x524; video layer 272x488 at x=-20 y=36, scaleMode CROP",
+    "videoTransform": "[[0.9794, 0, 0.0103], [0, 1, 0]] => uses 97.94% of the source width starting 1.03% from the left, full height",
+    "v2_frame": "393x684 visible area (above the footer); layer scaled x1.624 => 441.7x792.5 at x=-32.5 y=58.5, clipped to the frame",
+    "poster": "media/00-intro-video-poster.png is the exact v2 framing at 3x (1179x2052) and the reference to match"
+  }
+}
